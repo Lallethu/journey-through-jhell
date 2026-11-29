@@ -1,6 +1,8 @@
 ---@type Events
 local Events     = require("src.core.events")
 local Util       = require("src.core.util")
+---@type ParticlesSystem
+local Particles  = require("src.systems.particles")
 ---@type Screen
 local Screen     = require("src.core.screen")
 
@@ -35,8 +37,12 @@ function DuskState:draw()
   love.graphics.translate(-Screen.width / 2, 0)
 
   Screen.fill(percentage < 0.5 and palettes.DUSK or palettes.NIGHT)
-
-  self.world:draw(background)
+  if background then
+    love.graphics.draw(background)
+  end
+  Particles.drawGround()
+  self.world:draw()
+  Particles.drawAir()
   love.graphics.pop()
 end
 

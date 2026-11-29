@@ -17,27 +17,29 @@
 ---| "debug_reset_profiler"
 
 ---@alias GameEvent
----| "jelly_died"
+---| "entity_hurt"
+---| "jelly_spawned"
 ---| "jelly_hit"
 ---| "jelly_hit_sixseven"
+---| "jelly_died"
 ---| "player_attacked"
 ---| "player_healed"
----| "token_gained"
 ---| "player_hurt"
----| "jelly_spawned"
+---| "token_gained"
 ---| "sugar_changed"
----| "task_done"
 ---| "task_started"
----| "task_cancelled"
+---| "task_done"
 ---| "task_failed"
 ---| "task_refused"
+---| "task_cancelled"
+---| "task_paint"
+---| "task_saw"
 ---| "task_target_hit"
 ---| "phase_changed"
 ---| "wave_cleared"
----| "restart_requested"
 ---| "structure_built"
----| "entity_hurt"
 ---| "structure_destroyed"
+---| "restart_requested"
 
 ---@alias TaskId
 ---| "gatherer"
@@ -129,3 +131,54 @@ local listeners = {}
 ---@field fy number
 ---@field hit table<Entity, boolean>
 ---@field impact boolean
+
+---@class Particle
+---@field x number
+---@field y number
+---@field vx number
+---@field vy number
+---@field age number
+---@field life number
+---@field size0 number
+---@field size1 number
+---@field r0 number
+---@field g0 number
+---@field b0 number
+---@field r1 number
+---@field g1 number
+---@field b1 number
+---@field a0 number
+---@field a1 number
+---@field fx Effect? Can be nil at init
+
+---@class Effect
+---@field name string
+---@field layer 'ground'|'air'
+---@field shape 'rect'|'ring'|'plus'|'circle'
+---@field cooldown number
+---@field cap number
+---@field live number
+---@field last number
+---@field drag number
+---@field gravity number
+---@field offset number
+---@field center number
+---@field spread number
+---@field hasAngle boolean
+---@field countMin number
+---@field countMax number
+---@field speedMin number
+---@field speedMax number
+---@field lifeMin number
+---@field lifeMax number
+---@field size0Min number
+---@field size0Max number
+---@field size1 number
+---@field r0 number
+---@field g0 number
+---@field b0 number
+---@field r1 number
+---@field g1 number
+---@field b1 number
+---@field a0 number
+---@field a1 number

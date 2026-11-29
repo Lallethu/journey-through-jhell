@@ -12,6 +12,8 @@ local FX         = require("src.systems.fx")
 local Guide      = require("src.systems.guide")
 ---@type HUD
 local HUD        = require("src.ui.hud")
+---@type ParticlesSystem
+local Particles  = require("src.systems.particles")
 ---@type Screen
 local Screen     = require("src.core.screen")
 ---@type Tasks
@@ -90,8 +92,13 @@ function DayState:draw()
   local task = self.activeTask
   local k = Util.clamp(1 - self.timeLeft / daytimings.WARNING_TIME, 0, 1)
   Screen.fill(Util.mixColor(palettes.DAY, palettes.DUSK, k, sky))
-  self.world:draw(background)
+  if background then
+    love.graphics.draw(background)
+  end
+  Particles.drawGround()
+  self.world:draw()
   if task then task:draw() end
+  Particles.drawAir()
   FX.draw()
   HUD.drawDay(self.world, self.timeLeft, self.age, task)
 
