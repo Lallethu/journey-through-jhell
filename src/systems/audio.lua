@@ -125,9 +125,9 @@ function Audio.load()
   end
 end
 
----@param ctx { world: World }
-function Audio.init(ctx)
-  world = ctx.world
+---@param wrld World
+function Audio.init(wrld)
+  world = wrld
   Events.off_owner(Audio)
   for event, fn in pairs(reactions) do Events.on(event, fn, Audio) end
 end
