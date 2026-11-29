@@ -8,6 +8,8 @@ local Events      = require("src.core.events")
 local FX          = require("src.systems.fx")
 ---@type HUD
 local HUD         = require("src.ui.hud")
+---@type ParticlesSystem
+local Particles   = require("src.systems.particles")
 ---@type Screen
 local Screen      = require("src.core.screen")
 ---@type WaveSpawner
@@ -64,7 +66,12 @@ end
 
 function NightState:draw()
   Screen.fill(palettes.NIGHT)
-  self.world:draw(background)
+  if background then
+    love.graphics.draw(background)
+  end
+  Particles.drawGround()
+  self.world:draw()
+  Particles.drawAir()
   love.graphics.draw(foreground)
   FX.draw()
   HUD.drawNight(self.world, self.age)
