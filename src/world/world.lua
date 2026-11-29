@@ -176,11 +176,7 @@ function World:update(dt)
   table.sort(self.entities, byDepth)
 end
 
-function World:draw(background)
-  if background then
-    love.graphics.draw(background)
-  end
-
+function World:draw()
   for i = 1, #self.entities do
     self.entities[i]:draw()
   end
