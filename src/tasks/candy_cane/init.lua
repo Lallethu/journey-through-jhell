@@ -1,3 +1,4 @@
+local Events = require("src.core.events")
 local Screen = require("src.core.screen")
 local Cane = require("src.tasks.candy_cane.cane")
 local View = require("src.tasks.candy_cane.view")
@@ -128,9 +129,15 @@ function Task:update(dt)
   if self.held then
     local lx, ly = mx - self.ox, my - self.oy
     if self.tool == "paint" then
-      self.cane:stampLine(self.lastX, self.lastY, lx, ly, self:brush().r)
+      if self.cane:stampLine(self.lastX, self.lastY, lx, ly, self:brush().r) > 0 then
+        Events.emit("task_paint", mx, my, self:brush().r)
+      end
     else
+      local moved = lx ~= self.lastX
       self.sawState = self.cane:saw(lx, ly, self.lastX, self:saw(), dt)
+      if moved and self.sawState ~= "none" then
+        Events.emit("task_saw", mx, my, self.sawState == "on")
+      end
     end
     self.lastX, self.lastY = lx, ly
   end

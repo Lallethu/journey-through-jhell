@@ -78,9 +78,9 @@ local function onEvent(name, taskId)
 end
 
 ---Call once per run, after Screen.init.
----@param ctx { world: World }
-function Guide.init(ctx)
-  world = ctx.world
+---@param wrld World
+function Guide.init(wrld)
+  world = wrld
   font = font or Fonts.get(14)
   running = false
   Events.off_owner(Guide)

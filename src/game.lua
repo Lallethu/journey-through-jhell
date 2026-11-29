@@ -12,6 +12,7 @@ local HUD             = require("src.ui.hud")
 local FX              = require("src.systems.fx")
 local Banner          = require("src.ui.banner")
 local Guide           = require("src.systems.guide")
+local ParticleSystem  = require("src.systems.particles")
 local Profiler        = require("src.core.profiler")
 
 ---@type StateMachine
@@ -29,8 +30,9 @@ local function newRun(first)
   world:add(Interactable.new("healer", 408, 220, true))
   world:add(Interactable.new("gatherer", 240, 128))
 
-  AudioSystem.init { world = world }
-  Guide.init { world = world }
+  AudioSystem.init(world)
+  Guide.init(world)
+  ParticleSystem.init(world)
   SplittingSystem.init(world)
   ResourcesSystem.init(world)
   FX.init()
@@ -63,6 +65,9 @@ function Game.update(dt)
   dt = math.min(dt, 1 / 20) -- cheeky way of capping dt compounding to insane values and break movement/timer/ect...
   Profiler.beginSection("Game Update")
   stateMachine:update(dt)
+  Profiler.beginSection("particles")
+  ParticleSystem.update(dt)
+  Profiler.endSection("particles")
   Profiler.endSection("Game Update")
 
   Profiler.beginSection("audio")
